@@ -16,22 +16,20 @@ export async function resolveFile(filepath: string, ...possibleExtensions: strin
         return filepath;
     }
     // tries to reuse previously resolved location
-    if (knownLocations.length > 0) {
-        for (const location of knownLocations) {
-            if (possibleExtensions.length > 0) {
-                for (const ext of possibleExtensions) {
-                    const candidate = `${location}/${filepath}.${ext}`;
-
-                    if (existsSync(candidate)) {
-                        return candidate;
-                    }
-                }
-            } else {
-                const candidate = `${location}/${filepath}`;
+    for (const location of knownLocations) {
+        if (possibleExtensions.length > 0) {
+            for (const ext of possibleExtensions) {
+                const candidate = `${location}/${filepath}.${ext}`;
 
                 if (existsSync(candidate)) {
                     return candidate;
                 }
+            }
+        } else {
+            const candidate = `${location}/${filepath}`;
+
+            if (existsSync(candidate)) {
+                return candidate;
             }
         }
     }
