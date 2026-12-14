@@ -1,0 +1,15 @@
+src/parsers/androidLintParser.ts
+  h_b5fbaefc982e7e 60
+  h_b5fbaefc982e7e 2,21-23,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6a31945ca9580d18249373c0af3d4e1d3fff0c11",
+  "prompts": {},
+  "humans": {
+    "h_b5fbaefc982e7e": {
+      "author": "Guillermo Mazzola <gmazzo65@gmail.com>"
+    }
+  }
+}
