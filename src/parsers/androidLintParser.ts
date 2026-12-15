@@ -1,5 +1,5 @@
 import { Parser } from "./parser";
-import { asArray, join } from "../utils";
+import { asArray, join, joinSeparator } from "../utils";
 import { resolveFile } from "./resolveFile";
 import { CheckSuite, Config, ParseResults } from "../types";
 
@@ -18,9 +18,9 @@ type LintIssue = {
         id: string;
         severity: Severity;
         message: string;
-        category: string;
-        summary: string;
-        explanation: string;
+        category?: string;
+        summary?: string;
+        explanation?: string;
         errorLine1?: string;
         errorLine2?: string;
     };
@@ -57,7 +57,7 @@ export const androidLintParser: Parser<LintData> = {
                         const included = config.prFilesFilter(file);
 
                         if (included) {
-                            const issueSummary = `${issue._attributes.category} / ${issue._attributes.id}`;
+                            const issueSummary = joinSeparator(" / ", issue._attributes.category, issue._attributes.id);
 
                             result.addIssueToCheckSuite(suite, issueSummary, type);
                         }
@@ -66,7 +66,7 @@ export const androidLintParser: Parser<LintData> = {
                             {
                                 file,
                                 severity: included ? type : "ignored",
-                                title: `${issue._attributes.category}: ${issue._attributes.summary}`,
+                                title: joinSeparator(": ", issue._attributes.category, issue._attributes.summary),
                                 message: issue._attributes.message,
                                 rawDetails: join(
                                     issue._attributes.explanation,
