@@ -1,0 +1,45 @@
+src/summary.ts
+  s_cbde01b3d3e780::t_dd480401f70f58 163
+  s_cbde01b3d3e780::t_c419d9e38a8d05 96
+  s_cbde01b3d3e780::t_7fba32c13d2214 165
+  s_cbde01b3d3e780::t_3d49d42afc80e7 159-161
+  s_cbde01b3d3e780::t_4636e430eb019f 268-269
+  s_cbde01b3d3e780::t_a554650baa3c27 119
+  s_cbde01b3d3e780::t_d8fc08290f8760 267
+  s_cbde01b3d3e780::t_b7e94c925f4d2b 270
+src/summary.test.ts
+  s_cbde01b3d3e780::t_b83a5de559b4f8 244
+  s_cbde01b3d3e780::t_97eb30356cbc30 225
+  s_cbde01b3d3e780::t_61d7829f11c263 254
+  s_cbde01b3d3e780::t_61197231812692 279
+  s_cbde01b3d3e780::t_a79f38306ee983 297
+  s_cbde01b3d3e780::t_3e20ae88c3f15e 308
+  s_cbde01b3d3e780::t_1ed1414b12d31a 271
+  s_cbde01b3d3e780::t_2fdf54daed647a 281
+  s_cbde01b3d3e780::t_59e06eec0a8549 306
+  s_cbde01b3d3e780::t_a40b911c30f6b3 252
+  s_cbde01b3d3e780::t_1aec02a000d27c 197
+  s_cbde01b3d3e780::t_04e3fe2be88062 221
+  s_cbde01b3d3e780::t_3bb2d6340a15a5 205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e788bd56867603c1b4641b113f705f4d97ddf6a8",
+  "prompts": {},
+  "humans": {
+    "h_b5fbaefc982e7e": {
+      "author": "Guillermo Mazzola <gmazzo65@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cbde01b3d3e780": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797352081210",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo Mazzola <gmazzo65@gmail.com>"
+    }
+  }
+}
