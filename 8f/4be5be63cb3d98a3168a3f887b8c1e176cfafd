@@ -1,0 +1,36 @@
+.github/actions/sample-checks/action.yml
+  s_cbde01b3d3e780::t_66cac13082c2ef 1
+  s_cbde01b3d3e780::t_10559da9b50483 2
+  s_cbde01b3d3e780::t_843a22086041ff 79
+  s_cbde01b3d3e780::t_21cf6886b1ad69 7-9,11-78
+  s_cbde01b3d3e780::t_05a08ae6efc8e5 80-81
+  s_cbde01b3d3e780::t_e001f248474bd9 10
+  s_cbde01b3d3e780::t_07a080a78155eb 3-6
+.github/workflows/build.yaml
+  h_b5fbaefc982e7e 60
+  s_cbde01b3d3e780::t_e1abc55e1efdf5 30
+  s_cbde01b3d3e780::t_bb5c476b43bb70 31
+  s_cbde01b3d3e780::t_6897872fc4bb03 32
+  h_b5fbaefc982e7e 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8f4be5be63cb3d98a3168a3f887b8c1e176cfafd",
+  "prompts": {},
+  "humans": {
+    "h_b5fbaefc982e7e": {
+      "author": "Guillermo Mazzola <gmazzo65@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cbde01b3d3e780": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797352081210",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo Mazzola <gmazzo65@gmail.com>"
+    }
+  }
+}
