@@ -194,7 +194,7 @@ describe("summaryTableOf", () => {
                     ],
                 },
                 {
-                    name: "suite3",
+                    name: "suite|3",
                     passed: 2,
                     skipped: 0,
                     failed: 0,
@@ -202,7 +202,7 @@ describe("summaryTableOf", () => {
                     flaky: 1,
                     cases: [
                         { name: "test1", className: "class1", outcome: "passed" },
-                        { name: "test2", className: "class2", outcome: "passed" },
+                        { name: "test|2", className: "class2", outcome: "passed" },
                     ],
                 },
             ],
@@ -218,11 +218,11 @@ describe("summaryTableOf", () => {
                     issues: { check1: { severity: "warning", count: 1 }, check2: { severity: "error", count: 2 } },
                 },
                 {
-                    name: "suite2",
+                    name: "suite|2",
                     errors: 7,
                     warnings: 3,
                     others: 4,
-                    issues: { check2: { severity: "warning", count: 3 } },
+                    issues: { "check|2": { severity: "warning", count: 3 } },
                 },
             ],
             totals: { count: 6, errors: 3, warnings: 2, others: 1 },
@@ -241,7 +241,7 @@ describe("summaryTableOf", () => {
 |:-|-|-|-|-
 |❌ suite1<sup id="t1"><a href="#t1">#</a></sup>|3|1|1|4
 |✅ suite2<sup id="t2"><a href="#t2">#</a></sup>|2|0|0|2
-|❎❗suite3<sup id="t3"><a href="#t3">#</a></sup> [^flakyDisclaimer]|2|0|0|2
+|❎❗suite\\|3<sup id="t3"><a href="#t3">#</a></sup> [^flakyDisclaimer]|2|0|0|2
 [^flakyDisclaimer]: ❎❗flaky test (some executions have passed, others have failed)
 
 |suite1<sup id="c1"><a href="#c1">#</a></sup>|🛑 3 errors|⚠️ 1 warning|💡 2 others|
@@ -249,9 +249,9 @@ describe("summaryTableOf", () => {
 |check1<sup id="c2"><a href="#c2">#</a></sup>|0|1|0|
 |check2<sup id="c3"><a href="#c3">#</a></sup>|2|0|0|
 
-|suite2<sup id="c4"><a href="#c4">#</a></sup>|🛑 7 errors|⚠️ 3 warnings|💡 4 others|
+|suite\\|2<sup id="c4"><a href="#c4">#</a></sup>|🛑 7 errors|⚠️ 3 warnings|💡 4 others|
 |:-|-|-|-|
-|check2<sup id="c5"><a href="#c5">#</a></sup>|0|3|0|
+|check\\|2<sup id="c5"><a href="#c5">#</a></sup>|0|3|0|
 
 `);
     });
@@ -268,7 +268,7 @@ describe("summaryTableOf", () => {
 |:-|-|-|-|-
 |<details><summary>❌ suite1<sup id="t1"><a href="#t1">#</a></sup></summary><ul><li>✅ test1<sup id="t2"><a href="#t2">#</a></sup></li><li>✅ test2<sup id="t3"><a href="#t3">#</a></sup></li><li>✅ test3<sup id="t4"><a href="#t4">#</a></sup></li><li>❌ test4<sup id="t5"><a href="#t5">#</a></sup></li><li>🟡 test5<sup id="t6"><a href="#t6">#</a></sup></li></ul></details>|3|1|1|4
 |<details><summary>✅ suite2<sup id="t7"><a href="#t7">#</a></sup></summary><ul><li>✅ test1<sup id="t8"><a href="#t8">#</a></sup></li><li>✅ test2<sup id="t9"><a href="#t9">#</a></sup></li></ul></details>|2|0|0|2
-|<details><summary>❎❗suite3<sup id="t10"><a href="#t10">#</a></sup> [^flakyDisclaimer]</summary><ul><li>✅ test1<sup id="t11"><a href="#t11">#</a></sup></li><li>✅ test2<sup id="t12"><a href="#t12">#</a></sup></li></ul></details>|2|0|0|2
+|<details><summary>❎❗suite\\|3<sup id="t10"><a href="#t10">#</a></sup> [^flakyDisclaimer]</summary><ul><li>✅ test1<sup id="t11"><a href="#t11">#</a></sup></li><li>✅ test\\|2<sup id="t12"><a href="#t12">#</a></sup></li></ul></details>|2|0|0|2
 [^flakyDisclaimer]: ❎❗flaky test (some executions have passed, others have failed)
 
 |suite1<sup id="c1"><a href="#c1">#</a></sup>|🛑 3 errors|⚠️ 1 warning|💡 2 others|
@@ -276,9 +276,9 @@ describe("summaryTableOf", () => {
 |check1<sup id="c2"><a href="#c2">#</a></sup>|0|1|0|
 |check2<sup id="c3"><a href="#c3">#</a></sup>|2|0|0|
 
-|suite2<sup id="c4"><a href="#c4">#</a></sup>|🛑 7 errors|⚠️ 3 warnings|💡 4 others|
+|suite\\|2<sup id="c4"><a href="#c4">#</a></sup>|🛑 7 errors|⚠️ 3 warnings|💡 4 others|
 |:-|-|-|-|
-|check2<sup id="c5"><a href="#c5">#</a></sup>|0|3|0|
+|check\\|2<sup id="c5"><a href="#c5">#</a></sup>|0|3|0|
 
 `);
     });
@@ -294,7 +294,7 @@ describe("summaryTableOf", () => {
         expect(summary).toBe(`|Test Suites|✅ 2 passed[^passedSkipDisclaimer]|🟡 1 skipped|❌ 1 failed|⌛ took
 |:-|-|-|-|-
 |❌ suite1<sup id="t1"><a href="#t1">#</a></sup>|3|1|1|4
-|❎❗suite3<sup id="t2"><a href="#t2">#</a></sup> [^flakyDisclaimer]|2|0|0|2
+|❎❗suite\\|3<sup id="t2"><a href="#t2">#</a></sup> [^flakyDisclaimer]|2|0|0|2
 [^passedSkipDisclaimer]: ✅ passed suites were not reported
 [^flakyDisclaimer]: ❎❗flaky test (some executions have passed, others have failed)
 
@@ -303,9 +303,9 @@ describe("summaryTableOf", () => {
 |check1<sup id="c2"><a href="#c2">#</a></sup>|0|1|0|
 |check2<sup id="c3"><a href="#c3">#</a></sup>|2|0|0|
 
-|suite2<sup id="c4"><a href="#c4">#</a></sup>|🛑 7 errors|⚠️ 3 warnings|💡 4 others|
+|suite\\|2<sup id="c4"><a href="#c4">#</a></sup>|🛑 7 errors|⚠️ 3 warnings|💡 4 others|
 |:-|-|-|-|
-|check2<sup id="c5"><a href="#c5">#</a></sup>|0|3|0|
+|check\\|2<sup id="c5"><a href="#c5">#</a></sup>|0|3|0|
 
 `);
     });

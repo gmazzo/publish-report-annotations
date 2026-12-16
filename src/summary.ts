@@ -93,7 +93,7 @@ function summaryTableOfTests(
         if (includeTests) table += "<details><summary>";
         table += suite.failed > 0 ? "❌" : suite.skipped > 0 ? "🟡" : suite.flaky ? "❎" : "✅";
         table += suite.flaky ? "❗" : " ";
-        table += suite.name;
+        table += markdownTableEscape(suite.name);
         table += anchors.next();
         if (suite.flaky) table += " [^flakyDisclaimer]";
         if (includeTests) {
@@ -116,7 +116,7 @@ function summaryTableOfTests(
                         table += "❎❗[^flakyDisclaimer]";
                         break;
                 }
-                table += test.name;
+                table += markdownTableEscape(test.name);
                 table += anchors.next();
                 if (test.took !== undefined) {
                     table += ` (⌛ ${test.took})`;
@@ -156,11 +156,13 @@ function summaryTableOfChecks(
             entry({ header: true, amount: check.errors, icon: "🛑 ", type: "error" }),
             entry({ header: true, amount: check.warnings, icon: "⚠️ ", type: "warning" }),
             entry({ header: true, amount: check.others, icon: "💡 ", type: "other" }),
-        ].join("|");
+        ]
+            .map(markdownTableEscape)
+            .join("|");
 
-        table += `|${check.name}${anchors.next()}${settingsChangedDisclaimer ? "[^settingsChanged]" : ""}|${headers}|\n|:-|-|-|-|\n`;
+        table += `|${markdownTableEscape(check.name)}${anchors.next()}${settingsChangedDisclaimer ? "[^settingsChanged]" : ""}|${headers}|\n|:-|-|-|-|\n`;
         for (const [issue, { severity, count }] of Object.entries(check.issues)) {
-            table += `|${issue}${anchors.next()}|${severity == "error" ? count : "0"}|${severity == "warning" ? count : "0"}|${severity == "other" ? count : "0"}|\n`;
+            table += `|${markdownTableEscape(issue)}${anchors.next()}|${severity == "error" ? count : "0"}|${severity == "warning" ? count : "0"}|${severity == "other" ? count : "0"}|\n`;
         }
         table += `\n`;
     }
@@ -260,6 +262,10 @@ export function summaryTableOf(results: AggregatedResults, config: Config) {
         }
     }
     return content;
+}
+
+function markdownTableEscape(text: string) {
+    return text.replace(/\|/g, "\\|");
 }
 
 class AnchorGenerator {
