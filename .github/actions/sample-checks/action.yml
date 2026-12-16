@@ -1,0 +1,83 @@
+name: 'Sample checks'
+description: 'Reports sample test results for the integration tests of this action'
+
+inputs:
+  appId:
+    description: 'GitHub App ID'
+    required: true
+  appSecret:
+    description: 'GitHub App private key'
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Build
+      shell: bash
+      run: npm run compile && npm run package
+    - name: Report to Check
+      uses: ./.
+      with:
+        checkName: "Test Reports (full)"
+        reports: |
+          samples/
+          !samples/*many*.*
+        testsSummary: full
+    - name: Report to Check (Omit ✅ passed)
+      uses: ./.
+      with:
+        checkName: "Test Reports (omitting passed)"
+        reports: |
+          samples/
+          !samples/*many*.*
+        testsSummary: full
+        filterPassedTests: true
+    - name: Report to Check (Computing Flaky)
+      uses: ./.
+      with:
+        checkName: "Test Reports (computing flaky)"
+        reports: |
+          samples/
+          !samples/*many*.*
+        testsSummary: full
+        detectFlakyTests: true
+    - name: Report to Check (PR filtered)
+      uses: ./.
+      with:
+        checkName: "Test Reports (PR filtered)"
+        reports: |
+          samples/[!TEST]*.xml
+          !samples/*many*.*
+        filterChecks: true
+    - name: Report to Check (No Reports)
+      uses: ./.
+      with:
+        checkName: "Test Reports (No Reports)"
+        reports: |
+          non-existing-folder/*.xml
+        failIfNoReportsFound: true
+      continue-on-error: true
+    - name: Report to Check (Failures)
+      uses: ./.
+      with:
+        checkName: "Test Reports (Failures)"
+        reports: |
+          samples/
+        reportFileMaxSize: 20KB
+    - name: Report to Check (GitHub App)
+      uses: ./.
+      with:
+        appId: ${{ inputs.appId }}
+        appSecret: ${{ inputs.appSecret }}
+        checkName: "Test Reports (GitHub App)"
+        reports: |
+          samples/
+          !samples/*many*.*
+    - name: Report to Check (GitHub App, Many Annotations)
+      uses: ./.
+      with:
+        appId: ${{ inputs.appId }}
+        appSecret: ${{ inputs.appSecret }}
+        checkName: "Test Reports (GitHub App, many annotations)"
+        reports: |
+          samples/*many*.*

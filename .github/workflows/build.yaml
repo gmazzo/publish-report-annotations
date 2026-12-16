@@ -19,8 +19,7 @@ permissions:
 jobs:
   build:
     name: Build
-    runs-on: macos-15 # for xcresultParser tests to be able to extract a json from .xcresult folder
-    needs: sample-checks
+    runs-on: macos-latest # for xcresultParser tests to be able to extract a json from .xcresult folder
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -28,6 +27,12 @@ jobs:
           submodules: true
       - name: Setup host
         uses: ./.github/actions/setup-host
+      - name: Report sample checks
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: ./.github/actions/sample-checks
+        with:
+          appId: ${{ vars.GH_APP_ID }}
+          appSecret: ${{ secrets.GH_APP_SECRET }}
       - name: Build
         shell: bash
         run: npm run build
@@ -53,94 +58,10 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
-  sample-checks:
-    name: Sample Checks
-    if: ${{ github.event_name == 'pull_request' }}
-    runs-on: macos-15 # for xcresultParser tests to be able to extract a json from .xcresult folder
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          submodules: true
-      - name: Setup host
-        uses: ./.github/actions/setup-host
-      - name: Build
-        shell: bash
-        run: npm run compile && npm run package
-      - name: Cleanup dependencies # makes sure the bundle can run standalone
-        shell: bash
-        run: git clean -xdf
-      - name: Report to Check
-        uses: ./.
-        with:
-          checkName: "Test Reports (full)"
-          reports: |
-            samples/
-            !samples/*many*.*
-          testsSummary: full
-      - name: Report to Check (Omit ✅ passed)
-        uses: ./.
-        with:
-          checkName: "Test Reports (omitting passed)"
-          reports: |
-            samples/
-            !samples/*many*.*
-          testsSummary: full
-          filterPassedTests: true
-      - name: Report to Check (Computing Flaky)
-        uses: ./.
-        with:
-          checkName: "Test Reports (computing flaky)"
-          reports: |
-            samples/
-            !samples/*many*.*
-          testsSummary: full
-          detectFlakyTests: true
-      - name: Report to Check (PR filtered)
-        uses: ./.
-        with:
-          checkName: "Test Reports (PR filtered)"
-          reports: |
-            samples/[!TEST]*.xml
-            !samples/*many*.*
-          filterChecks: true
-      - name: Report to Check (No Reports)
-        uses: ./.
-        with:
-          checkName: "Test Reports (No Reports)"
-          reports: |
-            non-existing-folder/*.xml
-          failIfNoReportsFound: true
-        continue-on-error: true
-      - name: Report to Check (Failures)
-        uses: ./.
-        with:
-          checkName: "Test Reports (Failures)"
-          reports: |
-            samples/
-          reportFileMaxSize: 20KB
-      - name: Report to Check (GitHub App)
-        uses: ./.
-        with:
-          appId: ${{ vars.GH_APP_ID }}
-          appSecret: ${{ secrets.GH_APP_SECRET }}
-          checkName: "Test Reports (GitHub App)"
-          reports: |
-            samples/
-            !samples/*many*.*
-      - name: Report to Check (GitHub App, Many Annotations)
-        uses: ./.
-        with:
-          appId: ${{ vars.GH_APP_ID }}
-          appSecret: ${{ secrets.GH_APP_SECRET }}
-          checkName: "Test Reports (GitHub App, many annotations)"
-          reports: |
-            samples/*many*.*
-
   clear-sample-checks:
     name: Clear Sample Checks
-    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-    needs: [ sample-checks, build ]
+    if: ${{ success() && github.event_name == 'pull_request' }}
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Install Octokit Action
